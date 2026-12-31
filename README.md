@@ -15,7 +15,6 @@
 2. 复用原版无线 CarPlay iAP2 `0x5703` 配置通道完成**车机 Wi-Fi 无感组网**（不调用 `NEHotspotConfigurationManager.apply`），配合 6 位配对码完成首次配对；
 3. 通过 CarLink 直连通道（`xylink_link` Rust 静态库）把 CarPlay 画面原帧送给车机出画，触控反向回传，音频分音乐 / 导航提示音 / 通话 Siri 多路送车机。
 
-整个过程只使用 CarLink 一种连接方式，不包含 CarLife、HiCar、Flyme Link 或摩托车仪表/BMS 等其他协议。
 
 ---
 
