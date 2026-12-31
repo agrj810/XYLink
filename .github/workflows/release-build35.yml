@@ -1,0 +1,42 @@
+name: release-build35
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-build35.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download IPA from build repo release
+        run: |
+          set -euo pipefail
+          curl -fsSL -o XYLink-1.0.0-build35.ipa \
+            "https://github.com/agrj810/XYLink-B35-Build/releases/download/xylink-1.0.0-build-1/XYLink-iOS16.ipa"
+          echo "821d5b04e601f9dcf1abf4f6a474fbe7f91d884c41b89bb5edc7f9fbfc5c4509  XYLink-1.0.0-build35.ipa" | sha256sum -c -
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/notes.md <<'MD'
+          **星愿Link 1.0.0（build 35）** — 面向吉利星愿 2025 款车机的 iPhone 端 CarLink 单模 CarPlay 投屏。
+
+          - 适用：iPhone（arm64）、iOS 16.0+，未签名 IPA，通过 TrollStore 安装
+          - Bundle ID：`dev.xylink.carlink`；版本：`1.0.0 (35)`
+          - SHA-256：`821d5b04e601f9dcf1abf4f6a474fbe7f91d884c41b89bb5edc7f9fbfc5c4509`
+          - 功能与 build 34 一致：4 个连接状态节点、TTS 导航语音起音/闪退修复、「支持作者」页、吉利车标车辆按钮
+          - 注意：安装包内已内置运行所需的 MFi 身份材料，仅供个人学习与自用
+          MD
+          gh release create "v1.0.0-build35" \
+            XYLink-1.0.0-build35.ipa \
+            screenshots/app-home.png \
+            screenshots/carplay-screen.png \
+            --title "星愿Link 1.0.0（build 35）" \
+            --notes-file /tmp/notes.md
