@@ -7,6 +7,14 @@
 
 ---
 
+## 界面截图
+
+| App 界面 | 车机界面 |
+| --- | --- |
+| <img src="screenshots/app-home.png" width="280" alt="星愿Link App 界面"> | <img src="screenshots/carplay-screen.png" width="560" alt="星愿Link 车机 CarPlay 界面"> |
+
+---
+
 ## 它解决什么
 
 吉利星愿 2025 款车机自带 HiCar / CarLink，没有原生 CarPlay。星愿Link 不做协议模拟，而是：
