@@ -3,7 +3,7 @@
 面向 **吉利星愿（2025 款）** 车机的 iPhone 端 **CarLink 单模投屏**开源实现：由 iPhone 自己跑起本机 CarPlay 会话，再把 CarPlay 编码画面原帧经 CarLink（OpenXPlay-Stream `oxp-clink`）推送到星愿车机，并回传触控、音乐、导航语音、通话/Siri 语音与车机麦克风。
 
 > 适用设备：iPhone（arm64）、iOS 16.0 及以上，未签名 IPA 通过 **TrollStore** 安装。
-> 当前版本：**1.0.0（build 36）**。
+> 当前版本：**1.0.0（build 36）** ｜ [前往 Releases 下载安装包](https://github.com/agrj810/XYLink/releases/latest)
 
 ---
 
@@ -46,7 +46,10 @@
 
 ## 安装与使用
 
-1. 本仓库仅公开源代码，不随仓库分发预编译 IPA 或 MFi 身份材料。请使用自己按「从源码构建」编译出的未签名 IPA（或维护者另行发布的安装包），用 **TrollStore** 安装（无需 Apple 开发者账号）。
+1. 前往 [Releases](https://github.com/agrj810/XYLink/releases/latest) 下载最新正式版未签名安装包（当前为 `XYLink-1.0.0-build36.ipa`），用 **TrollStore** 安装（无需 Apple 开发者账号）。也可按下方「从源码构建」自行编译（源码仓库不含 MFi 身份材料，需自备后放入 `Identity/`）。
+
+   当前安装包 SHA-256 校验值：`fb1550f89998f51f0ec94f37bd5c82b4145eb1a473c939ad6ecd0c40fb36a1ec`
+
 2. 车机端停留在 CarLink 连接页面，记下车机屏幕上显示的 6 位配对码。
 3. 打开星愿Link，首次使用在启动按钮上方输入 6 位配对码，点击「启动 CarLink 连接」。
 4. 手机自动搜索车机蓝牙、加入车机 Wi-Fi，进入认证、控制通道与设备会话，直到 4 个状态节点全部变绿、车机出画。
@@ -113,5 +116,5 @@ bash ci/build.sh
 
 - 本项目仅供个人学习与技术交流，与吉利汽车、Apple 无任何关联，也未获其授权或认可。
 - 「吉利」车标等商标权利归其权利人所有，App 内仅用于车辆品牌标识显示。
-- 本仓库不包含任何 Apple MFi 认证身份文件或 Apple 私有密钥；使用自备 MFi 身份材料的用户请自行确认合规性。
+- 本仓库源码不包含任何 Apple MFi 认证身份文件或私有密钥；Releases 提供的预编译安装包内置了运行所需的身份材料，仅限个人学习与技术交流使用，使用者请自行确认合规性。
 - 车机互联功能依赖车机系统行为，可能随车机 OTA 变化；不同车型/年款未经验证。
