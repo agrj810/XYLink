@@ -24,3 +24,9 @@
 - 关于页移除版权与作者署名文案；首页状态节点精简为 4 个。
 - CarPlay 车辆按钮默认使用吉利车标，可在设置中自定义照片或恢复默认。
 - 内置诊断日志查看、导出与清理
+
+## 1.0.0（build 36，2026-12-31）
+
+- 修复 build32 引入的导航语音流 1 定时送帧队列闪退：`CarLinkVoice` 改用固定容量环形字节缓冲替代 `Data.removeFirst` 切片与 `insert`/`append` 拼接，待发字节上限 300 ms；保留 60 ms 预缓冲、20 ms 送帧与 200 ms 起音预卷。
+- 流 1 的 `configureVoice` / `appendVoice` / `stopVoice` 恢复同一条串行队列调用；`configureVoice` / `stopVoice` 纳入 `voiceSessionLock` 保护。
+
